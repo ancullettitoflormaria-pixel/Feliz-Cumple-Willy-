@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumple Willy 💙</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #0B3D91, #001F3F);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  height: 100vh;
+}
+
+/* Pantallas */
+.screen {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top:0; left:0;
+}
+.active { display: flex; }
+
+h1 {
+  font-size: 50px;
+  color: white;
+  text-shadow: 0 0 15px #fff;
+  animation: blink 1.5s infinite alternate;
+}
+@keyframes blink { from {opacity:0.6;} to{opacity:1;} }
+
+button {
+  background-color: white;
+  border: 2px solid #0B3D91;
+  color: #0B3D91;
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Carta */
+#letter {
+  background: white;
+  color: #0B3D91;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  display: none;
+  text-align: justify;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+  transform: rotateX(90deg);
+  opacity: 0;
+  animation: dropRotate 1s ease forwards;
+}
+@keyframes dropRotate {
+  from {transform: rotateX(90deg); opacity: 0;}
+  to {transform: rotateX(0deg); opacity:1;}
+}
+#finalMsg {
+  display: none;
+  font-size: 22px;
+  margin-top: 20px;
+  text-shadow: 0 0 10px #0B3D91;
+}
+
+/* Corazones estilo lluvia */
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: red;
+  transform: rotate(-45deg);
+  opacity: 0.9;
+  animation: fallHeart linear forwards;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: inherit;
+  border-radius: 50%;
+}
+.heart::before { top: -10px; left: 0; }
+.heart::after { top: 0; left: 10px; }
+
+@keyframes fallHeart {
+  0% {transform: translateY(-20px) rotate(-45deg); opacity: 0;}
+  10% {opacity:1;}
+  100% {transform: translateY(100vh) rotate(-45deg); opacity: 0;}
+}
+
+/* Confeti */
+.confetti {
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  border-radius: 50%;
+  animation: fallConfetti 5s linear forwards;
+}
+@keyframes fallConfetti {
+  0% {transform: translateY(-20px);}
+  100% {transform: translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" class="screen active">
+  <h1>💫 Hola Willy 💙</h1>
+  <button id="startBtn">Abrir 🎉</button>
+</div>
+
+<div id="sky" class="screen">
+  <h1>WILLY</h1>
+  <button id="giftBtn">🎁 Abre tu regalo</button>
+</div>
+
+<div id="letter">
+  <p>
+    En este día tan especial quiero agradecerte por existir,<br>
+    por cada risa, cada abrazo y por formar parte de mi vida.<br>
+    Que este nuevo año de vida te llene de motivos para sonreír,<br>
+    de sueños que te inspiren y de momentos que nunca olvides.<br><br>
+    <strong>Con mucho cariño... Flor 💖</strong>
+  </p>
+</div>
+
+<div id="finalMsg">✨ Feliz cumple amor 💙 gracias por ser parte de mi vida ✨</div>
+
+<script>
+const intro = document.getElementById('intro');
+const sky = document.getElementById('sky');
+const letter = document.getElementById('letter');
+const finalMsg = document.getElementById('finalMsg');
+const startBtn = document.getElementById('startBtn');
+const giftBtn = document.getElementById('giftBtn');
+
+startBtn.addEventListener('click', ()=>{
+  intro.classList.remove('active');
+  sky.classList.add('active');
+});
+
+giftBtn.addEventListener('click', ()=>{
+  sky.classList.remove('active');
+  letter.style.display = 'block';
+  finalMsg.style.display = 'block';
+});
+
+// Crear partículas
+function spawnParticle() {
+  const p = document.createElement('div');
+  const type = Math.random();
+  const left = Math.random() * window.innerWidth;
+  const duration = 4 + Math.random() * 3; // duración aleatoria
+
+  if(type < 0.6) {
+    // Confeti colores
+    p.className = 'confetti';
+    const colors = ['#FF5E5E','#FFBD5E','#5EFFA1','#5E9BFF','#FF5EB9'];
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.left = left + 'px';
+    p.style.top = '-20px';
+    p.style.animationDuration = duration + 's';
+  } else {
+    // Corazones rojos/rosados
+    p.className = 'heart';
+    p.style.background = Math.random() < 0.5 ? 'red' : 'pink';
+    p.style.left = left + 'px';
+    p.style.animationDuration = duration + 's';
+  }
+
+  document.body.appendChild(p);
+  setTimeout(()=>{ p.remove(); }, duration*1000);
+}
+
+// Generar partículas cada 150ms
+setInterval(spawnParticle, 150);
+</script>
+</body>
+</html>
